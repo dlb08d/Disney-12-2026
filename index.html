@@ -135,4 +135,6 @@ document.getElementById('next').onclick=goNext;
 document.querySelectorAll('.nav').forEach(b=>b.onclick=()=>{document.querySelectorAll('.nav').forEach(x=>x.classList.toggle('on',x===b));document.querySelectorAll('.panel').forEach(p=>p.classList.toggle('on',p.id===b.dataset.panel));scrollTo({top:0,behavior:'smooth'})});
 document.getElementById('install').onclick=()=>alert('On iPhone: open this site in Safari, tap Share, then Add to Home Screen. On Android: open your browser menu and choose Add to Home screen.');
 renderDays();renderSchedule();renderExplore();
+// On re-opening, take the traveler directly to the first unfinished activity of the selected day.
+window.addEventListener('load',()=>{const d=DAYS[activeDay],idx=d.items.findIndex((_,i)=>!['done','skip'].includes((state.status||{})[activeDay+'-'+i]));if(idx>=0){setTimeout(()=>{const el=document.getElementById('entry-'+idx);if(el)el.scrollIntoView({block:'start',behavior:'instant'});},120)}});
 </script></body></html>
