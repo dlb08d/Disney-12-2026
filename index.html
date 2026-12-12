@@ -27,12 +27,10 @@ const DAYS=[
 {date:"Tue Dec 29",short:"Tue",num:"29",name:"EPCOT • Festival of the Holidays",sub:"9 AM–9 PM • Candlelight Processional • Holiday Kitchens • Luminous",items:[
 ["7:15 AM","Breakfast at the suite","Breakfast from our grocery delivery.","plan"],
 ["8:00 AM","Depart for EPCOT","Drive, park, security, entry and stroller buffer.","plan","EPCOT"],
-["9:00 AM","Spaceship Earth / Nemo","Start with family-friendly rides; adjust for Lightning Lane returns.","plan"],
-["10:00 AM","Journey of Water — Moana","Explore the interactive trail; meet Moana if appearance times allow.","plan"],
-["11:15 AM","Frozen / World Showcase attractions","Flexible time; don't risk being late for the lunch reservation.","plan"],
+["9:00 AM–12:20 PM","⚡ Lightning Lane plan — TBD","Morning touring route, rides and standby attractions will be planned after Lightning Lane selections are booked. Allow time to reach Biergarten.","todo"],
 ["12:20 PM","Check in for Biergarten","Germany Pavilion; restroom break before dining.","plan","Biergarten Restaurant"],
 ["12:40 PM","Biergarten Candlelight lunch","CONFIRMED lunch for 7 guests at EPCOT’s Germany Pavilion; includes the 4:45 PM Candlelight Processional. Allow ~80 minutes. Keep dining-package show admission details handy in My Disney Experience.","confirmed","Biergarten Restaurant"],
-["2:10 PM","Holiday booths & family attractions","Light festival browsing; the main food stroll is after Candlelight.","plan"],
+["2:10–3:45 PM","⚡ Lightning Lane plan — TBD","Flexible afternoon touring around the Candlelight seating deadline.","todo"],
 ["3:45 PM","Line up for Candlelight seating","America Gardens Theatre. Package seating section, exact seat not guaranteed.","plan","America Gardens Theatre"],
 ["4:45 PM","Candlelight Processional","CONFIRMED 4:45 PM show for the party of 7 through the Biergarten lunch package; approximately 45 minutes.","confirmed","America Gardens Theatre"],
 ["5:35 PM","Festival dinner · American Holiday Table","Try roast turkey dinner; share dishes and keep time flexible.","plan","American Adventure"],
@@ -48,13 +46,12 @@ const DAYS=[
 ["7:00 AM","Breakfast at the suite","Pack snacks, water and stroller essentials.","plan"],
 ["7:45 AM","Leave for Magic Kingdom","Drive to Transportation & Ticket Center.","plan","Magic Kingdom"],
 ["8:15–9:10 AM","Parking, ferry/monorail and park entry","Allow extra time; Magic Kingdom entry takes longer than other parks.","plan"],
-["9:15 AM","Fantasyland family rides","Peter Pan, Small World, and Lightning Lane if available.","plan"],
-["10:30 AM","Princess Fairytale Hall","Meet available princesses; check character times.","plan"],
+["9:15–11:30 AM","⚡ Lightning Lane plan — TBD","Morning ride route and princess meet-and-greets to be planned around return times.","todo"],
 ["11:30 AM","Lunch · Columbia Harbour House","Mobile-order target; quick-service, not a booking.","plan","Columbia Harbour House"],
-["12:30 PM","Adventureland / Liberty Square","Pirates, Jungle Cruise, Haunted Mansion according to ages and preferences.","plan"],
+["12:30–2:15 PM","⚡ Lightning Lane plan — TBD","Afternoon touring route to be finalized after booking. Keep parade viewing flexible.","todo"],
 ["2:15 PM","Parade viewing and snack break","Find a spot for the holiday parade; show schedule subject to confirmation.","plan"],
 ["3:00 PM","Christmas parade","Mickey's Once Upon a Christmastime Parade — currently planned.","important","Magic Kingdom"],
-["3:45 PM","One more ride and restroom break","Keep the afternoon flexible.","plan"],
+["3:45–4:15 PM","⚡ Lightning Lane / flexible touring — TBD","Optional attraction or restroom break; protect dinner and fireworks timing.","todo"],
 ["4:15 PM","Early quick-service dinner","Mobile order Cosmic Ray's or Columbia Harbour House. Dining reservations not required.","plan","Cosmic Ray's Starlight Café"],
 ["5:15–5:30 PM","Secure castle/Main Street fireworks spot","Allow 60+ minutes for holiday crowds and group of seven.","important"],
 ["6:15 PM","Frozen Holiday Surprise","Castle show if scheduled and visible from your spot.","plan"],
@@ -64,15 +61,13 @@ const DAYS=[
 {date:"Thu Dec 31",short:"Thu",num:"31",name:"Hollywood Studios • New Year's Eve",sub:"9 AM–midnight • Character breakfast • Oga's • Fantasmic! • Cozy resort finale",items:[
 ["7:30 AM","Coffee / light breakfast at suite","Save appetite for character breakfast.","plan"],
 ["8:00 AM","Depart resort","Park, security and enter.","plan","Disney's Hollywood Studios"],
-["9:00 AM","Toy Story Mania! / Slinky Dog Dash","Prioritize Lightning Lane return times; height restrictions apply.","plan"],
+["9:00–10:00 AM","⚡ Lightning Lane plan — TBD","Morning touring before the confirmed character breakfast.","todo"],
 ["10:00 AM","Check in at Hollywood & Vine","Allow a few minutes to reach restaurant.","plan","Hollywood & Vine"],
 ["10:15 AM","Minnie’s Seasonal Dine at Hollywood & Vine","CONFIRMED. Allow 70–80 minutes for food and character interactions.","confirmed","Hollywood & Vine"],
-["11:40 AM","Mickey & Minnie's Runaway Railway","Family attraction; flexible for wait/Lightning Lane.","plan"],
-["12:45 PM","Toy Story Land / meet Jessie","No formal lunch today; grab a small snack only if needed.","plan","Toy Story Land"],
-["2:15 PM","Explore Galaxy's Edge","Build in walking time and bathrooms before Oga's.","plan","Star Wars: Galaxy's Edge"],
+["11:40 AM–2:55 PM","⚡ Lightning Lane plan — TBD","Plan rides, character encounters and a snack break around return times; allow walking time to Oga’s Cantina.","todo"],
 ["2:55 PM","Check in at Oga's Cantina","Reservation is for seven; seating may be standing-room.","plan","Oga's Cantina"],
 ["3:10 PM","Oga's Cantina drinks + light snacks","CONFIRMED. Very limited food menu; consider kid-friendly backup snack.","confirmed","Oga's Cantina"],
-["4:00 PM","Star Wars rides and shopping","Millennium Falcon or other attractions.","plan","Star Wars: Galaxy's Edge"],
+["4:00–5:30 PM","⚡ Lightning Lane plan — TBD","Flexible afternoon touring before dinner and Fantasmic!","todo"],
 ["5:30 PM","Docking Bay 7 mobile-order dinner","Dinner target; place mobile order ahead.","plan","Docking Bay 7 Food and Cargo"],
 ["6:30 PM","Restrooms and walk to Sunset Boulevard","Avoid getting stuck in lines before the show.","plan"],
 ["7:15 PM","Get in line for Fantasmic!","Your chosen arrival: 45 minutes before 8 PM show.","important","Fantasmic!"],
@@ -87,6 +82,8 @@ const DAYS=[
 ["1:00 PM","Summer House on the Lake lunch","Preferred New Year's Day meal; RESERVATION NOT YET CONFIRMED.","todo","Summer House on the Lake"],
 ["2:30 PM","Depart for Tallahassee","Allow a road-trip rest stop and holiday traffic.","plan"]]}
 ];
+const ORIGINAL_ITEM_KEYS={1:[0,1,2,5,6,7,8,9,10,11,12,13,14,15,16,17,18],2:[0,1,2,3,5,6,7,8,9,10,11,12,13,14,15],3:[0,1,2,3,4,5,8,9,10,11,12,13,14,15,16]};
+function itemKey(d,i){return d+"-"+(ORIGINAL_ITEM_KEYS[d]?.[i]??i)}
 const EXPLORE=[
 {group:"festival",title:"Festival food • December 29",intro:"Follow the walking route after Candlelight. From your uploaded 2026 festival menu/map; booth times and dishes may change.",cards:[
 ["American Holiday Table","Roasted turkey with stuffing, mashed potatoes, green beans and cranberry sauce.","American Adventure"],
@@ -107,7 +104,7 @@ const EXPLORE=[
 ["Grand Floridian Café — confirmed","Dec 28 · 6:55 PM · 7 guests.","Grand Floridian Café"],
 ["Summer House on the Lake — to book","Jan 1 · 1:00 PM preferred lunch.","Summer House on the Lake"]]},
 {group:"parks",title:"Park-day tips",intro:"Use the official Disney app for current hours, return times and entertainment changes.",cards:[
-["Lightning Lane","Confirmed by My Disney Experience screenshot: purchase opens Friday, December 25 at 7:00 AM ET. Prepare selections for all three park days beforehand.","My Disney Experience"],
+["Lightning Lane","Confirmed by My Disney Experience screenshot: purchase opens Friday, December 25 at 7:00 AM ET. Prepare selections for all three park days beforehand. Send booked Lightning Lane screenshots to finalize the touring routes around existing reservations and nighttime shows.","My Disney Experience"],
 ["Family & Friends","Link Joey, Colleen and child for group planning; every guest needs valid admission.","My Disney Experience"],
 ["Florida resident ticket activation","Ticket screenshots said to show residency ID at a ticket window before park entry.","Disney ticket window"],
 ["Stroller plan","A double stroller for ages 3 and 5 is worth considering during holiday crowds.","Park entrance"],
@@ -125,14 +122,14 @@ function save(){try{localStorage.setItem(STORE,JSON.stringify(state))}catch{}}
 function escapeHtml(s){return String(s||"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
 function maps(place){return "https://maps.apple.com/?q="+encodeURIComponent(place)}
 function renderDays(){document.getElementById("dayTabs").innerHTML=DAYS.map((d,i)=>'<button class="day-tab '+(activeDay===i?'active':'')+'" data-day="'+i+'"><small>'+d.short+'</small><b>'+d.num+'</b><em>'+escapeHtml(i===0?'Arrival':i===4?'Checkout':i===1?'EPCOT':i===2?'Magic Kingdom':'Hollywood')+'</em></button>').join("");document.querySelectorAll('[data-day]').forEach(b=>b.onclick=()=>{activeDay=+b.dataset.day;state.day=activeDay;save();document.querySelectorAll('[data-day]').forEach(x=>x.classList.toggle('active',x===b));document.getElementById('day-'+activeDay).scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'})})}
-function dayMarkup(d,dayIndex){const  statuses=state.status||{}, total=d.items.length, done=d.items.filter((x,i)=>statuses[dayIndex+'-'+i]==='done').length;let out='<div class="day-heading"><div><p class="day-date">'+escapeHtml(d.date)+'</p><h3>'+escapeHtml(d.name)+'</h3><p>'+escapeHtml(d.sub)+'</p></div><button class="btn outline" data-reset="'+dayIndex+'">Reset day</button></div><div class="progress"><strong>'+done+' of '+total+' completed</strong><div class="bar"><div style="width:'+(100*done/total)+'%"></div></div></div><div class="timeline">';
-d.items.forEach((x,i)=>{const id=dayIndex+'-'+i,st=statuses[id],note=(state.notes||{})[id]||'',tag=x[3]==='confirmed'?'Booked':x[3]==='important'?'Highlight':x[3]==='todo'?'To arrange':'Planned';out+='<article class="entry '+(st==='done'?'done':st==='skip'?'skip':'')+'" id="entry-'+id+'"><div class="entry-top"><span class="time">'+escapeHtml(x[0])+'</span><span class="tag '+(x[3]==='important'?'important':x[3]==='confirmed'?'':'plan')+'">'+tag+'</span></div><h4>'+escapeHtml(x[1])+'</h4><p>'+escapeHtml(x[2])+'</p>';if(x[4])out+='<div class="entry-actions"><a class="link" href="'+maps(x[4])+'" target="_blank" rel="noopener">↗ Apple Maps</a></div>';out+='<div class="markrow"><button class="mark '+(st==='done'?'on':'')+'" data-mark="'+id+'" data-val="done">✓ Completed</button><button class="mark skip '+(st==='skip'?'on':'')+'" data-mark="'+id+'" data-val="skip">↷ Skipped</button></div><textarea class="note" data-note="'+id+'" placeholder="My notes (only on this device)">'+escapeHtml(note)+'</textarea></article>'});out+='</div><div class="hint">✓ Your checkmarks, skipped items and notes are private to this browser. The shared itinerary itself stays the same for everyone.</div>';return '<section class="trip-day" id="day-'+dayIndex+'" aria-label="'+escapeHtml(d.date)+'">'+out+'</section>';}
+function dayMarkup(d,dayIndex){const  statuses=state.status||{}, total=d.items.length, done=d.items.filter((x,i)=>statuses[itemKey(dayIndex,i)]==='done').length;let out='<div class="day-heading"><div><p class="day-date">'+escapeHtml(d.date)+'</p><h3>'+escapeHtml(d.name)+'</h3><p>'+escapeHtml(d.sub)+'</p></div><button class="btn outline" data-reset="'+dayIndex+'">Reset day</button></div><div class="progress"><strong>'+done+' of '+total+' completed</strong><div class="bar"><div style="width:'+(100*done/total)+'%"></div></div></div><div class="timeline">';
+d.items.forEach((x,i)=>{const id=itemKey(dayIndex,i),st=statuses[id],note=(state.notes||{})[id]||'',tag=x[3]==='confirmed'?'Booked':x[3]==='important'?'Highlight':x[3]==='todo'?'To arrange':'Planned';out+='<article class="entry '+(st==='done'?'done':st==='skip'?'skip':'')+'" id="entry-'+id+'"><div class="entry-top"><span class="time">'+escapeHtml(x[0])+'</span><span class="tag '+(x[3]==='important'?'important':x[3]==='confirmed'?'':'plan')+'">'+tag+'</span></div><h4>'+escapeHtml(x[1])+'</h4><p>'+escapeHtml(x[2])+'</p>';if(x[4])out+='<div class="entry-actions"><a class="link" href="'+maps(x[4])+'" target="_blank" rel="noopener">↗ Apple Maps</a></div>';out+='<div class="markrow"><button class="mark '+(st==='done'?'on':'')+'" data-mark="'+id+'" data-val="done">✓ Completed</button><button class="mark skip '+(st==='skip'?'on':'')+'" data-mark="'+id+'" data-val="skip">↷ Skipped</button></div><textarea class="note" data-note="'+id+'" placeholder="My notes (only on this device)">'+escapeHtml(note)+'</textarea></article>'});out+='</div><div class="hint">✓ Your checkmarks, skipped items and notes are private to this browser. The shared itinerary itself stays the same for everyone.</div>';return '<section class="trip-day" id="day-'+dayIndex+'" aria-label="'+escapeHtml(d.date)+'">'+out+'</section>';}
 function renderSchedule(){document.getElementById('dayContent').innerHTML=DAYS.map(dayMarkup).join('');
 document.querySelectorAll('[data-mark]').forEach(b=>b.onclick=()=>{state.status=state.status||{};state.status[b.dataset.mark]=state.status[b.dataset.mark]===b.dataset.val?'':b.dataset.val;save();let y=window.scrollY;renderSchedule();window.scrollTo(0,y)});
 document.querySelectorAll('[data-note]').forEach(t=>t.oninput=()=>{state.notes=state.notes||{};state.notes[t.dataset.note]=t.value;save()});
 document.querySelectorAll('[data-reset]').forEach(b=>b.onclick=()=>{const dayIndex=+b.dataset.reset;if(!confirm('Reset completed/skipped activity marks for this day? Personal notes will remain.'))return;state.status=state.status||{};Object.keys(state.status).forEach(k=>{if(k.startsWith(dayIndex+'-'))delete state.status[k]});save();let y=window.scrollY;renderSchedule();window.scrollTo(0,y)})}
 function renderExplore(){let out='';EXPLORE.forEach(g=>{out+='<div class="explore-group" id="'+g.group+'"><h3>'+escapeHtml(g.title)+'</h3><p class="muted small">'+escapeHtml(g.intro)+'</p>';g.cards.forEach((c,i)=>{const key=g.group+'-'+i,st=(state.votes||{})[key];out+='<div class="tile"><h4>'+escapeHtml(c[0])+'</h4><p>'+escapeHtml(c[1])+'</p><div class="entry-actions"><a class="link" target="_blank" rel="noopener" href="'+maps(c[2])+'">↗ Map</a><button class="mark '+(st==='yes'?'on':'')+'" style="flex:0" data-vote="'+key+'" data-choice="yes">♡ Save</button></div></div>'});out+='</div>'});document.getElementById('exploreContent').innerHTML=out;document.querySelectorAll('[data-vote]').forEach(b=>b.onclick=()=>{state.votes=state.votes||{};state.votes[b.dataset.vote]=state.votes[b.dataset.vote]==='yes'?'':'yes';save();renderExplore()})}
-function goNext(){for(let d=activeDay;d<DAYS.length;d++){const i=DAYS[d].items.findIndex((_,i)=>!['done','skip'].includes((state.status||{})[d+'-'+i]));if(i>=0){activeDay=d;state.day=d;save();renderDays();document.getElementById('entry-'+d+'-'+i).scrollIntoView({block:'start',behavior:'smooth'});return}}alert('All remaining activities are complete or skipped.');}
+function goNext(){for(let d=activeDay;d<DAYS.length;d++){const i=DAYS[d].items.findIndex((_,i)=>!['done','skip'].includes((state.status||{})[itemKey(d,i)]));if(i>=0){activeDay=d;state.day=d;save();renderDays();document.getElementById('entry-'+itemKey(d,i)).scrollIntoView({block:'start',behavior:'smooth'});return}}alert('All remaining activities are complete or skipped.');}
 document.getElementById('next').onclick=goNext;
 document.querySelectorAll('.nav').forEach(b=>b.onclick=()=>{document.querySelectorAll('.nav').forEach(x=>x.classList.toggle('on',x===b));document.querySelectorAll('.panel').forEach(p=>p.classList.toggle('on',p.id===b.dataset.panel));scrollTo({top:0,behavior:'smooth'})});
 document.getElementById('install').onclick=()=>alert('On iPhone: open this site in Safari, tap Share, then Add to Home Screen. On Android: open your browser menu and choose Add to Home screen.');
