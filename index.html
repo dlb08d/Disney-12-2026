@@ -34,11 +34,11 @@ const DAYS=[
 ["2:10–3:45 PM","⚡ Lightning Lane plan — TBD","Flexible afternoon touring around the Candlelight seating deadline.","todo"],
 ["3:45 PM","Line up for Candlelight seating","America Gardens Theatre. Package seating section, exact seat not guaranteed.","plan","America Gardens Theatre"],
 ["4:45 PM","Candlelight Processional","CONFIRMED 4:45 PM show for the party of 7 through the Biergarten lunch package; approximately 45 minutes.","confirmed"],
-["5:35 PM","Festival dinner · American Holiday Table","Try roast turkey dinner; share dishes and keep time flexible.","plan","American Adventure"],
-["6:00 PM","Festival stop · Japan (Shi Wasu)","Miso ramen, Sushi Tree Roll or strawberry-chocolate bun.","plan","Japan Pavilion"],
-["6:25 PM","Festival stop · Morocco (Tangierine Café)","Chermoula chicken hummus bowl; skip if lines are long.","plan","Morocco Pavilion"],
-["6:50 PM","Festival stop · France (Le Marché de Noël)","Truffled chicken or gingerbread macaron; nearby L'Chaim! latkes.","plan","France Pavilion"],
-["7:20 PM","Festival stop · Canada (Yukon) / Coral Reef backup","Festival dinner remains the preferred plan. Coral Reef in World Nature is still BOOKED at 7:20 PM for 7 guests; decide in advance and cancel if choosing festival food. If keeping Coral Reef, leave World Showcase early enough for check-in and skip later booths.","plan","Canada Pavilion"],
+["5:35 PM","Festival dinner · American Holiday Table","Try roast turkey dinner; share dishes and keep time flexible. Festival map: booth 2.","plan","The American Adventure, EPCOT, Walt Disney World, Bay Lake, FL"],
+["6:00 PM","Festival stop · Japan (Shi Wasu)","Miso ramen, Sushi Tree Roll or strawberry-chocolate bun. Festival map: booth 21.","plan","Mitsukoshi Department Store, Japan Pavilion, EPCOT, Bay Lake, FL"],
+["6:25 PM","Festival stop · Morocco (Tangierine Café)","Chermoula chicken hummus bowl; skip if lines are long. Festival map: booth 25.","plan","Tangierine Café, EPCOT, Walt Disney World, Bay Lake, FL"],
+["6:50 PM","Festival stop · France (Le Marché de Noël)","Truffled chicken or gingerbread macaron; nearby L'Chaim! latkes. Festival map: booths 13 and 10.","plan","Les Halles Boulangerie-Patisserie, France Pavilion, EPCOT, Bay Lake, FL"],
+["7:20 PM","Festival stop · Canada (Yukon) / Coral Reef backup","Festival map: booth 27. Festival dinner remains the preferred plan. Coral Reef in World Nature is still BOOKED at 7:20 PM for 7 guests; decide in advance and cancel if choosing festival food. If keeping Coral Reef, leave World Showcase early enough for check-in and skip later booths.","plan","Le Cellier Steakhouse, Canada Pavilion, EPCOT, Bay Lake, FL"],
 ["7:45 PM","Dessert and restroom break","Pause near UK/Canada side of lagoon.","plan"],
 ["8:15 PM","Find Luminous viewing spot","Aim for unobstructed UK/Canada lagoon-side view.","important"],
 ["9:00 PM (tentative)","Luminous fireworks","Park hours are 9 AM–9 PM per the latest screenshot; actual fireworks time is not confirmed. Check Disney app before travel.","important"],
@@ -86,15 +86,15 @@ const DAYS=[
 const ORIGINAL_ITEM_KEYS={0:[0,1,2,3,4,5,10,6,7,8,9],1:[0,1,2,5,6,7,8,9,10,11,12,13,14,15,16,17,18],2:[0,1,2,3,5,6,7,8,9,10,11,12,13,14,15],3:[0,1,2,3,4,5,8,9,10,11,12,13,14,15,16]};
 function itemKey(d,i){return d+"-"+(ORIGINAL_ITEM_KEYS[d]?.[i]??i)}
 const EXPLORE=[
-{group:"festival",title:"Festival food • December 29",intro:"Follow the walking route after Candlelight. From your uploaded 2026 festival menu/map; booth times and dishes may change.",cards:[
-["American Holiday Table","Roasted turkey with stuffing, mashed potatoes, green beans and cranberry sauce.","American Adventure"],
-["Shi Wasu","Miso ramen with chicken; Sushi Tree Roll; strawberry-chocolate bun.","Japan Pavilion"],
-["Tangierine Café","Chermoula chicken hummus bowl with apricot chutney.","Morocco Pavilion"],
-["Le Marché de Noël","Truffled chicken and mushrooms; gingerbread macaron.","France Pavilion"],
-["L'Chaim!","Potato latkes and Mickey-shaped almond black-and-white cookie.","Between Morocco and France"],
-["Yukon","Beef bourguignon; maple leaf shortbread cookie.","Canada Pavilion"],
-["Bavaria","Pork schnitzel, cheese fondue bread bowl, hazelnut Linzer cookie (great optional stop).","Germany Pavilion"],
-["Las Posadas","Carnitas empanada, barbacoa taco, dulce de leche churro.","Mexico Pavilion"]]},
+{group:"festival",title:"Festival food • December 29",intro:"Follow the walking route after Candlelight. From your uploaded 2026 festival menu/map; booth times and dishes may change. Apple Maps links point to nearby permanent pavilion landmarks; use the festival map for exact seasonal booths.",cards:[
+["American Holiday Table","Roasted turkey with stuffing, mashed potatoes, green beans and cranberry sauce.","The American Adventure, EPCOT, Walt Disney World, Bay Lake, FL"],
+["Shi Wasu","Miso ramen with chicken; Sushi Tree Roll; strawberry-chocolate bun.","Mitsukoshi Department Store, Japan Pavilion, EPCOT, Bay Lake, FL"],
+["Tangierine Café","Chermoula chicken hummus bowl with apricot chutney.","Tangierine Café, EPCOT, Walt Disney World, Bay Lake, FL"],
+["Le Marché de Noël","Truffled chicken and mushrooms; gingerbread macaron.","Les Halles Boulangerie-Patisserie, France Pavilion, EPCOT, Bay Lake, FL"],
+["L'Chaim!","Potato latkes and Mickey-shaped almond black-and-white cookie.","Morocco Pavilion, EPCOT, Walt Disney World, Bay Lake, FL"],
+["Yukon","Beef bourguignon; maple leaf shortbread cookie.","Le Cellier Steakhouse, Canada Pavilion, EPCOT, Bay Lake, FL"],
+["Bavaria","Pork schnitzel, cheese fondue bread bowl, hazelnut Linzer cookie (great optional stop).","Biergarten Restaurant, Germany Pavilion, EPCOT, Bay Lake, FL"],
+["Las Posadas","Carnitas empanada, barbacoa taco, dulce de leche churro.","Mexico Pavilion, EPCOT, Walt Disney World, Bay Lake, FL"]]},
 {group:"dining",title:"Dining & backups",intro:"Confirmed reservations are marked. All other timings are targets until a booking screenshot confirms them.",cards:[
 ["Biergarten Candlelight lunch — confirmed","Dec 29 · 12:40 PM · 7 guests · Germany Pavilion, EPCOT · 4:45 PM Candlelight Processional at America Gardens Theatre. Confirmation available in My Disney Experience.","Biergarten Restaurant"],
 ["Coral Reef — confirmed, backup","Dec 29 · 7:20 PM · 7 guests · World Nature, EPCOT. Confirmed reservation; confirmation available in My Disney Experience. Festival dinner remains preferred; decide and cancel in time if not using this reservation.","Coral Reef Restaurant"],
@@ -132,7 +132,7 @@ document.querySelectorAll('[data-mark]').forEach(b=>b.onclick=()=>{state.status=
 document.querySelectorAll('[data-parking]').forEach(t=>t.oninput=()=>{state.parking=state.parking||{};state.parking[t.dataset.parking]=t.value;save()});
 document.querySelectorAll('[data-note]').forEach(t=>t.oninput=()=>{state.notes=state.notes||{};state.notes[t.dataset.note]=t.value;save()});
 document.querySelectorAll('[data-reset]').forEach(b=>b.onclick=()=>{const dayIndex=+b.dataset.reset;if(!confirm('Reset completed/skipped activity marks for this day? Personal notes will remain.'))return;state.status=state.status||{};Object.keys(state.status).forEach(k=>{if(k.startsWith(dayIndex+'-'))delete state.status[k]});save();let y=window.scrollY;renderSchedule();window.scrollTo(0,y)})}
-function renderExplore(){let out='';EXPLORE.forEach(g=>{out+='<div class="explore-group" id="'+g.group+'"><h3>'+escapeHtml(g.title)+'</h3><p class="muted small">'+escapeHtml(g.intro)+'</p>';g.cards.forEach((c,i)=>{const key=g.group+'-'+i,st=(state.votes||{})[key];out+='<div class="tile"><h4>'+escapeHtml(c[0])+'</h4><p>'+escapeHtml(c[1])+'</p><div class="entry-actions"><a class="link" target="_blank" rel="noopener" href="'+maps(c[2])+'">↗ Map</a><button class="mark '+(st==='yes'?'on':'')+'" style="flex:0" data-vote="'+key+'" data-choice="yes">♡ Save</button></div></div>'});out+='</div>'});document.getElementById('exploreContent').innerHTML=out;document.querySelectorAll('[data-vote]').forEach(b=>b.onclick=()=>{state.votes=state.votes||{};state.votes[b.dataset.vote]=state.votes[b.dataset.vote]==='yes'?'':'yes';save();renderExplore()})}
+function renderExplore(){let out='';EXPLORE.forEach(g=>{out+='<div class="explore-group" id="'+g.group+'"><h3>'+escapeHtml(g.title)+'</h3><p class="muted small">'+escapeHtml(g.intro)+'</p>';if(g.group==='festival')out+='<p><a class="link" target="_blank" rel="noopener" href="https://www.disneyfoodblog.com/wp-content/uploads/2026/11/EPCOT-Festival-of-the-Holidays-Menus-Map-v26.0.pdf#page=4">↗ 2026 Festival booth map</a></p>';g.cards.forEach((c,i)=>{const key=g.group+'-'+i,st=(state.votes||{})[key];out+='<div class="tile"><h4>'+escapeHtml(c[0])+'</h4><p>'+escapeHtml(c[1])+'</p><div class="entry-actions"><a class="link" target="_blank" rel="noopener" href="'+maps(c[2])+'">↗ Map</a><button class="mark '+(st==='yes'?'on':'')+'" style="flex:0" data-vote="'+key+'" data-choice="yes">♡ Save</button></div></div>'});out+='</div>'});document.getElementById('exploreContent').innerHTML=out;document.querySelectorAll('[data-vote]').forEach(b=>b.onclick=()=>{state.votes=state.votes||{};state.votes[b.dataset.vote]=state.votes[b.dataset.vote]==='yes'?'':'yes';save();renderExplore()})}
 function goNext(){for(let d=activeDay;d<DAYS.length;d++){const i=DAYS[d].items.findIndex((_,i)=>!['done','skip'].includes((state.status||{})[itemKey(d,i)]));if(i>=0){activeDay=d;state.day=d;save();renderDays();document.getElementById('entry-'+itemKey(d,i)).scrollIntoView({block:'start',behavior:'smooth'});return}}alert('All remaining activities are complete or skipped.');}
 document.getElementById('next').onclick=goNext;
 document.querySelectorAll('.nav').forEach(b=>b.onclick=()=>{document.querySelectorAll('.nav').forEach(x=>x.classList.toggle('on',x===b));document.querySelectorAll('.panel').forEach(p=>p.classList.toggle('on',p.id===b.dataset.panel));scrollTo({top:0,behavior:'smooth'})});
