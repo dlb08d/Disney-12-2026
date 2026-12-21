@@ -95,14 +95,10 @@ const DAYS=[
 ["8:00 PM","Fantasmic!","Planned showtime — recheck before visit.","important"],
 ["8:35–10:00 PM","Exit and return to resort","Allow holiday parking and road delays.","plan"],
 ["10:00 PM","Cozy New Year's celebration","Pajamas, treats, quiet family games; midnight optional.","important"]]},
-{date:"Fri Jan 1",short:"Fri",num:"01",name:"New Year's Day • Head home",sub:"Breakfast at the suite • Checkout • Travel home",items:[
-["8:30 AM","Breakfast at the suite","Enjoy whatever breakfast groceries are left over.","plan"],
-["9:15 AM","Pack up and load vehicles","Check rooms and chargers.","plan"],
-["10:00 AM","Checkout","Confirm exact checkout deadline with resort.","plan"],
-["10:15 AM","Depart for the airport","Airport-bound family heads straight to the airport for their flights after checkout.","plan"],
-["10:15 AM","Depart for Tallahassee","Drive home; allow for a lunch stop and holiday traffic.","plan"]]}
+{date:"Fri Jan 1",short:"Fri",num:"01",name:"New Year’s Day",sub:"Checkout",items:[
+["10:00 AM","Checkout","","plan"]]}
 ];
-const ORIGINAL_ITEM_KEYS={0:[0,1,2,3,4,5,10,6,7,8,9],1:[0,1,2,5,6,7,8,9,10,11,12,13,14,15,16,17,18],2:[0,1,2,3,6,16,17,7,8,9,10,11,12,13,14,15],3:[0,1,2,3,4,5,8,9,10,11,12,13,14,15,16],4:[0,1,2,7,5]};
+const ORIGINAL_ITEM_KEYS={0:[0,1,2,3,4,5,10,6,7,8,9],1:[0,1,2,5,6,7,8,9,10,11,12,13,14,15,16,17,18],2:[0,1,2,3,6,16,17,7,8,9,10,11,12,13,14,15],3:[0,1,2,3,4,5,8,9,10,11,12,13,14,15,16],4:[2]};
 function itemKey(d,i){return d+"-"+(ORIGINAL_ITEM_KEYS[d]?.[i]??i)}
 const EXPLORE=[
 {group:"festival",title:"Festival food • December 29",intro:"Follow the walking route after Candlelight. From your uploaded 2026 festival menu/map; booth times and dishes may change. Apple Maps links point to nearby permanent pavilion landmarks; use the festival map for exact seasonal booths.",cards:[
