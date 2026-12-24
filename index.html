@@ -53,15 +53,15 @@ const DAYS=[
 ["2:10–3:45 PM","⚡ Lightning Lane plan — TBD","Flexible afternoon touring around the Candlelight seating deadline.","todo"],
 ["3:45 PM","Line up for Candlelight seating","America Gardens Theatre. Package seating section, exact seat not guaranteed.","plan","America Gardens Theatre"],
 ["4:45 PM","Candlelight Processional","CONFIRMED 4:45 PM show for the party of 7 through the Biergarten lunch package; approximately 45 minutes.","confirmed"],
-["5:35 PM","Festival dinner · American Holiday Table","Try roast turkey dinner; share dishes and keep time flexible. Festival map: booth 2.","plan","The American Adventure, EPCOT, Walt Disney World, Bay Lake, FL"],
-["6:00 PM","Festival stop · Japan (Shi Wasu)","Miso ramen, Sushi Tree Roll or strawberry-chocolate bun. Festival map: booth 21.","plan","Mitsukoshi Department Store, Japan Pavilion, EPCOT, Bay Lake, FL"],
-["6:25 PM","Festival stop · Morocco (Tangierine Café)","Chermoula chicken hummus bowl; skip if lines are long. Festival map: booth 25.","plan","Tangierine Café, EPCOT, Walt Disney World, Bay Lake, FL"],
-["6:50 PM","Festival stop · France (Le Marché de Noël)","Truffled chicken or gingerbread macaron; nearby L'Chaim! latkes. Festival map: booths 13 and 10.","plan","Les Halles Boulangerie-Patisserie, France Pavilion, EPCOT, Bay Lake, FL"],
-["7:20 PM","Festival stop · Canada (Yukon) / Coral Reef backup","Festival map: booth 27. Festival dinner remains the preferred plan. Coral Reef in World Nature is still BOOKED at 7:20 PM for 7 guests; decide in advance and cancel if choosing festival food. If keeping Coral Reef, leave World Showcase early enough for check-in and skip later booths.","plan","Le Cellier Steakhouse, Canada Pavilion, EPCOT, Bay Lake, FL"],
-["7:45 PM","Dessert and restroom break","Pause near UK/Canada side of lagoon.","plan"],
-["8:15 PM","Find Luminous viewing spot","Aim for unobstructed UK/Canada lagoon-side view.","important"],
-["9:00 PM (tentative)","Luminous fireworks","Park hours are 9 AM–9 PM per the latest screenshot; actual fireworks time is not confirmed. Check Disney app before travel.","important"],
-["9:35–10:45 PM","Exit and return to resort","Holiday crowds can make exit slow.","plan"]]},
+["5:35 PM","Festival tasting · American Holiday Table","Share a small tasting if hungry; save room for dinner. Festival map: booth 2.","plan","The American Adventure, EPCOT, Walt Disney World, Bay Lake, FL"],
+["6:00 PM","Festival stop · Morocco (Tangierine Café)","Share a snack or browse the pavilion; skip if lines are long. Festival map: booth 25.","plan","Tangierine Café, EPCOT, Walt Disney World, Bay Lake, FL"],
+["6:25 PM","Optional festival stop · France (Le Marché de Noël)","Try a gingerbread macaron or browse holiday offerings; skip if crowds or family energy make timing tight. Festival map: booth 13.","plan","Les Halles Boulangerie-Patisserie, France Pavilion, EPCOT, Bay Lake, FL"],
+["6:50 PM","Walk back to Japan Pavilion","Allow 15 minutes for holiday crowds, restrooms and getting all seven guests together.","plan","Mitsukoshi Department Store, Japan Pavilion, EPCOT, Bay Lake, FL"],
+["7:05 PM","Check in at Shiki-Sai","Japan Pavilion; gather the party of seven before dinner.","plan","Shiki-Sai: Sushi Izakaya, EPCOT, Bay Lake, FL"],
+["7:20 PM","Shiki-Sai: Sushi Izakaya — dinner","CONFIRMED for 7 guests in the Japan Pavilion. Confirmation ending in 1262. Allow about 75–80 minutes; standard dinner reservation does not guarantee a fireworks view.","confirmed","Shiki-Sai: Sushi Izakaya, EPCOT, Bay Lake, FL"],
+["8:40 PM","Find Luminous viewing spot","After dinner, head to an available unobstructed lagoon-side spot near Japan or the American Adventure. If crowds are heavy, take the first good available spot.","important"],
+["9:15 PM","Luminous fireworks","Currently listed for 9:15 PM; recheck in My Disney Experience before the visit. Park hours are 9 AM–9 PM.","important"],
+["9:40–10:50 PM","Exit and return to resort","Holiday crowds can make exit slow.","plan"]]},
 {date:"Wed Dec 30",short:"Wed",num:"30",name:"Magic Kingdom • Early New Year",sub:"Festival of Fantasy Parade • Princesses • 6:30 PM fireworks",items:[
 ["7:00 AM","Breakfast at the suite","Pack snacks, water and stroller essentials.","plan"],
 ["7:45 AM","Leave for Magic Kingdom","Drive to Transportation & Ticket Center.","plan","Magic Kingdom"],
@@ -98,10 +98,10 @@ const DAYS=[
 {date:"Fri Jan 1",short:"Fri",num:"01",name:"New Year’s Day",sub:"Checkout",items:[
 ["10:00 AM","Checkout","","plan"]]}
 ];
-const ORIGINAL_ITEM_KEYS={0:[0,1,2,3,4,5,10,6,7,8,9],1:[0,1,2,5,6,7,8,9,10,11,12,13,14,15,16,17,18],2:[0,1,2,3,6,16,17,7,8,9,10,11,12,13,14,15],3:[0,1,2,3,4,5,8,9,10,11,12,13,14,15,16],4:[2]};
+const ORIGINAL_ITEM_KEYS={0:[0,1,2,3,4,5,10,6,7,8,9],1:[0,1,2,5,6,7,8,9,10,12,13,19,20,21,16,17,18],2:[0,1,2,3,6,16,17,7,8,9,10,11,12,13,14,15],3:[0,1,2,3,4,5,8,9,10,11,12,13,14,15,16],4:[2]};
 function itemKey(d,i){return d+"-"+(ORIGINAL_ITEM_KEYS[d]?.[i]??i)}
 const EXPLORE=[
-{group:"festival",title:"Festival food • December 29",intro:"Follow the walking route after Candlelight. From your uploaded 2026 festival menu/map; booth times and dishes may change. Apple Maps links point to nearby permanent pavilion landmarks; use the festival map for exact seasonal booths.",cards:[
+{group:"festival",title:"Festival food • December 29",intro:"Sample and share festival foods after Candlelight or during flexible touring; save room for the confirmed Shiki-Sai dinner at 7:20 PM. From your uploaded 2026 festival menu/map; booth times and dishes may change. Apple Maps links point to nearby permanent pavilion landmarks; use the festival map for exact seasonal booths.",cards:[
 ["American Holiday Table","Roasted turkey with stuffing, mashed potatoes, green beans and cranberry sauce.","The American Adventure, EPCOT, Walt Disney World, Bay Lake, FL"],
 ["Shi Wasu","Miso ramen with chicken; Sushi Tree Roll; strawberry-chocolate bun.","Mitsukoshi Department Store, Japan Pavilion, EPCOT, Bay Lake, FL"],
 ["Tangierine Café","Chermoula chicken hummus bowl with apricot chutney.","Tangierine Café, EPCOT, Walt Disney World, Bay Lake, FL"],
@@ -112,7 +112,7 @@ const EXPLORE=[
 ["Las Posadas","Carnitas empanada, barbacoa taco, dulce de leche churro.","Mexico Pavilion, EPCOT, Walt Disney World, Bay Lake, FL"]]},
 {group:"dining",title:"Dining & backups",intro:"Confirmed reservations are marked. All other timings are targets until a booking screenshot confirms them.",cards:[
 ["Biergarten Candlelight lunch — confirmed","Dec 29 · 12:40 PM · 7 guests · Germany Pavilion, EPCOT · 4:45 PM Candlelight Processional at America Gardens Theatre. Confirmation available in My Disney Experience.","Biergarten Restaurant"],
-["Coral Reef — confirmed, backup","Dec 29 · 7:20 PM · 7 guests · World Nature, EPCOT. Confirmed reservation; confirmation available in My Disney Experience. Festival dinner remains preferred; decide and cancel in time if not using this reservation.","Coral Reef Restaurant"],
+["Shiki-Sai: Sushi Izakaya — confirmed","Dec 29 · 7:20 PM · 7 guests · Japan Pavilion, EPCOT. Confirmation ending in 1262. Standard dinner reservation; fireworks view is not guaranteed.","Shiki-Sai: Sushi Izakaya, EPCOT, Bay Lake, FL"],
 ["Hollywood & Vine — confirmed","Dec 31 · 10:15 AM character breakfast.","Hollywood & Vine"],
 ["Oga's Cantina — confirmed","Dec 31 · 3:10 PM drinks and limited snacks; may be standing.","Oga's Cantina"],
 ["Woody's Lunch Box — optional","Quick-service snack backup in Toy Story Land; no formal lunch planned.","Woody's Lunch Box"],
@@ -123,10 +123,10 @@ const EXPLORE=[
 ["Family & Friends","Link all guests for group planning; every guest needs valid admission.","My Disney Experience"],
 ["Florida resident ticket activation","Ticket screenshots said to show residency ID at a ticket window before park entry.","Disney ticket window"],
 ["Stroller plan","A double stroller is worth considering during holiday crowds.","Park entrance"],
-["Holiday fireworks","EPCOT hours Dec 29: 9 AM–9 PM; Luminous time unconfirmed. Magic Kingdom Dec 30: 6:30 PM fireworks planned; Hollywood Studios Dec 31: 9 AM–midnight, 8 PM Fantasmic! planned. Recheck entertainment times."]]},
+["Holiday fireworks","EPCOT hours Dec 29: 9 AM–9 PM; Luminous currently listed at 9:15 PM. Magic Kingdom Dec 30: 6:30 PM fireworks planned; Hollywood Studios Dec 31: 9 AM–midnight, 8 PM Fantasmic! planned. Recheck entertainment times."]]},
 {group:"checklist",title:"Before the trip",intro:"Tap to save items locally.",cards:[
 ["Schedule groceries","Instacart / Publix delivery AFTER December 28 check-in.","Lake Buena Vista Resort Village & Spa"],
-["Review Coral Reef reservation","Festival dinner replaces Coral Reef; cancel only after confirming cancellation terms.","Coral Reef Restaurant"],
+["Cancel former dinner reservation if still booked","Shiki-Sai is confirmed and replaces Coral Reef; verify cancellation in My Disney Experience to avoid a no-show fee.","My Disney Experience"],
 
 ["Book Lightning Lanes","Friday, December 25 at 7:00 AM ET — confirmed purchase window in Disney app. Plan return times for all three park days.","My Disney Experience"],
 ["Confirm nighttime showtimes","Check official Disney app shortly before travel.","Walt Disney World"]]}
