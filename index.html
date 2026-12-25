@@ -47,13 +47,14 @@ const DAYS=[
 {date:"Tue Dec 29",short:"Tue",num:"29",name:"EPCOT • Festival of the Holidays",sub:"9 AM–9 PM • 3 booked Lightning Lanes • Candlelight • Luminous",items:[
 ["7:15 AM","Breakfast at the suite","Breakfast from our grocery delivery.","plan"],
 ["8:00 AM","Depart for EPCOT","Drive, park, security, entry and stroller buffer.","plan","EPCOT"],
-["9:00–10:45 AM","World Nature / flexible morning","Optional early attractions and characters; if Living with the Land can be modified into this block, ride it before Nemo.","plan"],
+["9:00–10:45 AM","World Nature / flexible morning","Optional early attractions and characters before the Nemo Lightning Lane.","plan"],
 ["10:55–11:55 AM","⚡ The Seas with Nemo & Friends","BOOKED Lightning Lane Multi Pass; target 10:55 AM. Explore the aquarium briefly afterward.","confirmed","The Seas with Nemo & Friends"],
 ["11:40 AM","Walk to Germany Pavilion","Allow 30–40 minutes for walking, holiday crowds and restrooms. Protect the lunch and Candlelight package.","plan"],
-["12:20–1:20 PM","⚡ Living with the Land – Glimmering Greenhouses","BOOKED Lightning Lane Multi Pass — CONFLICT with 12:40 PM Biergarten lunch. Try modifying to 10:00–10:40 AM or an afternoon slot around 2:30 PM only if you can leave the Land pavilion by 3:05 PM. Do not attempt the original window before lunch; keep lunch if no suitable change is available.","confirmed","Living with the Land"],
 ["12:20 PM","Check in for Biergarten","Germany Pavilion; restroom break before dining.","plan","Biergarten Restaurant"],
 ["12:40 PM","Biergarten Candlelight lunch","CONFIRMED lunch for 7 guests at EPCOT’s Germany Pavilion; includes the 4:45 PM Candlelight Processional. Allow ~80 minutes. Keep dining-package show admission details handy in My Disney Experience.","confirmed"],
-["2:10–3:40 PM","Flexible afternoon touring","World Showcase or optional new Lightning Lane; only return to World Nature if the new Living with the Land time allows you to leave the Land pavilion by 3:05 PM and reach America Gardens Theatre by 3:45 PM.","plan"],
+["2:00–2:35 PM","Walk to The Land pavilion","After Biergarten, head directly to World Nature. Allow 35 minutes for the group, stroller and holiday crowds.","plan"],
+["2:35–3:35 PM","⚡ Living with the Land – Glimmering Greenhouses","BOOKED Lightning Lane Multi Pass; updated return window. Target 2:35 PM, not the end of the window. Aim to exit The Land pavilion by 3:05 PM to protect Candlelight seating. If lunch or the ride is delayed, prioritize Candlelight.","confirmed","Living with the Land"],
+["3:05–3:45 PM","Walk to America Gardens Theatre","Allow up to 40 minutes for the holiday crowds and stroller; head directly to the Candlelight queue.","plan"],
 ["3:45 PM","Line up for Candlelight seating","America Gardens Theatre. Package seating section, exact seat not guaranteed.","plan","America Gardens Theatre"],
 ["4:45 PM","Candlelight Processional","CONFIRMED 4:45 PM show for the party of 7 through the Biergarten lunch package; approximately 45 minutes.","confirmed"],
 ["5:35 PM","Festival tasting · American Holiday Table","Share a small tasting if hungry; save room for dinner. Festival map: booth 2.","plan","The American Adventure, EPCOT, Walt Disney World, Bay Lake, FL"],
@@ -111,7 +112,7 @@ const DAYS=[
 {date:"Fri Jan 1",short:"Fri",num:"01",name:"New Year’s Day",sub:"Checkout",items:[
 ["10:00 AM","Checkout","","plan"]]}
 ];
-const ORIGINAL_ITEM_KEYS={0:[0,1,2,3,4,5,10,6,7,8,9],1:[0,1,2,100,101,102,5,6,7,8,9,10,12,13,19,20,21,103,16,17,18],2:[0,1,2,3,100,7,8,6,16,17,101,9,10,11,12,13,102,14,15],3:[0,1,2,3,4,100,5,101,102,103,8,9,10,11,12,13,14,15,16,104,105],4:[2]};
+const ORIGINAL_ITEM_KEYS={0:[0,1,2,3,4,5,10,6,7,8,9],1:[0,1,2,100,101,5,6,7,102,104,8,9,10,12,13,19,20,21,103,16,17,18],2:[0,1,2,3,100,7,8,6,16,17,101,9,10,11,12,13,102,14,15],3:[0,1,2,3,4,100,5,101,102,103,8,9,10,11,12,13,14,15,16,104,105],4:[2]};
 function itemKey(d,i){return d+"-"+(ORIGINAL_ITEM_KEYS[d]?.[i]??i)}
 const EXPLORE=[
 {group:"festival",title:"Festival food • December 29",intro:"Sample and share festival foods after Candlelight or during flexible touring; save room for the confirmed Shiki-Sai dinner at 7:20 PM. From your uploaded 2026 festival menu/map; booth times and dishes may change. Apple Maps links point to nearby permanent pavilion landmarks; use the festival map for exact seasonal booths.",cards:[
@@ -132,7 +133,7 @@ const EXPLORE=[
 ["Docking Bay 7 — planned","Dec 31 · 4:30 PM mobile-order dinner.","Docking Bay 7"],
 ["Grand Floridian Café — confirmed","Dec 28 · 6:55 PM · 7 guests.","Grand Floridian Café"]]},
 {group:"parks",title:"Park-day tips",intro:"Use the official Disney app for current hours, return times and entertainment changes.",cards:[
-["Lightning Lane","Nine Lightning Lane Multi Pass selections booked across December 29–31. Exact redemption windows are in the itinerary. Prioritize confirmed dining and nighttime shows; try modifying Living with the Land, Remy and Toy Story Mania to avoid conflicts, and check for additional selections in My Disney Experience as you redeem rides.","My Disney Experience"],
+["Lightning Lane","Nine Lightning Lane Multi Pass selections booked across December 29–31. Exact redemption windows are in the itinerary. Prioritize confirmed dining and nighttime shows; Living with the Land has been moved after lunch; try modifying Remy and Toy Story Mania to avoid conflicts, and check for additional selections in My Disney Experience as you redeem rides.","My Disney Experience"],
 ["Family & Friends","Link all guests for group planning; every guest needs valid admission.","My Disney Experience"],
 ["Florida resident ticket activation","Ticket screenshots said to show residency ID at a ticket window before park entry.","Disney ticket window"],
 ["Stroller plan","A double stroller is worth considering during holiday crowds.","Park entrance"],
@@ -141,7 +142,7 @@ const EXPLORE=[
 ["Schedule groceries","Instacart / Publix delivery AFTER December 28 check-in.","Lake Buena Vista Resort Village & Spa"],
 ["Cancel former dinner reservation if still booked","Shiki-Sai is confirmed and replaces Coral Reef; verify cancellation in My Disney Experience to avoid a no-show fee.","My Disney Experience"],
 
-["Review booked Lightning Lanes","Nine selections booked. Check for earlier or better return times for Living with the Land, Remy, Toy Story Mania and optionally Buzz; keep dining reservations and nighttime shows protected.","My Disney Experience"],
+["Review booked Lightning Lanes","Nine selections booked. Living with the Land has been moved after lunch. Check for earlier or better return times for Remy, Toy Story Mania and optionally Buzz; keep dining reservations and nighttime shows protected.","My Disney Experience"],
 ["Confirm nighttime showtimes","Check official Disney app shortly before travel.","Walt Disney World"]]}
 ];
 const get=()=>{try{return JSON.parse(localStorage.getItem(STORE)||'{}')}catch{return {}}};
