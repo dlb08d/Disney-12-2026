@@ -164,11 +164,14 @@ const DAYS=[
 ["After parade – 1:05 PM","Main Street & lunch transition","Restrooms and window shopping if time permits; stay close to The Plaza Restaurant.","plan"],
 ["1:10 PM","Check in at The Plaza Restaurant","Gather all seven guests and allow time for a restroom break.","plan"],
 ["1:25 PM","The Plaza Restaurant — lunch","CONFIRMED for 7 guests on Main Street, U.S.A. Confirmation ending in 3715. Allow about 60–75 minutes, then walk to Adventureland.","confirmed","The Plaza Restaurant, Magic Kingdom Park"],
+["2:45 PM","Pecos Bill — select mobile-order window","Before Jingle Cruise, check My Disney Experience for a 4:25–4:40 PM pickup window. Order for the group if ready, or choose meals later if available. No dining reservation required.","plan"],
 ["2:40–3:40 PM","⚡ Jingle Cruise","BOOKED Lightning Lane Multi Pass; target 2:55–3:10 PM after lunch. Leave enough time for parade-related crowd delays.","confirmed","Jungle Cruise, Magic Kingdom"],
-["3:25–3:50 PM","A Pirate’s Adventure — scavenger hunt","Optional priority for the group. Start at The Crow’s Nest in Adventureland after Jingle Cruise; aim for one 20-minute treasure mission. Check operating hours and skip if the ride runs late.","optional","A Pirate's Adventure - Treasures of the Seven Seas"],
-["4:00 PM","Pirates of the Caribbean","Optional if standby is 20 minutes or less and Josie is comfortable with darkness, loud effects and a small drop. Otherwise consider another treasure mission or the nearby Enchanted Tiki Room if time permits.","optional","Pirates of the Caribbean"],
-["4:30–4:55 PM","Optional quick-service dinner / snack","Eat only if hungry after the Plaza lunch. Stay in Adventureland: Dole Whip, a snack or mobile-order food at Pecos Bill if available. Avoid crossing the park for food.","optional"],
-["5:00 PM","Restrooms & walk toward castle hub","Keep the group together and choose a fireworks spot with a convenient route toward Tomorrowland afterward.","plan"],
+["3:15 PM","The Magic Carpets of Aladdin","Optional, right by Jingle Cruise. Ride only if standby is 10 minutes or less and it fits before the pirate scavenger hunt. Choose this OR Tiki Room; skip both if running late.","optional","The Magic Carpets of Aladdin"],
+["3:20 PM","Walt Disney’s Enchanted Tiki Room","Optional alternative to Aladdin, adjacent in Adventureland. Take a seated break if the next show is starting shortly and can finish by 3:40 PM; otherwise go straight to the pirate scavenger hunt.","optional","Walt Disney's Enchanted Tiki Room"],
+["3:40–4:05 PM","A Pirate’s Adventure — scavenger hunt","Optional priority for the group. Continue west toward The Crow’s Nest in Adventureland; aim for one 20-minute treasure mission. If Jingle Cruise ended late, skip Aladdin/Tiki Room first. Check operating hours.","optional","A Pirate's Adventure - Treasures of the Seven Seas"],
+["4:05 PM","Pirates of the Caribbean","Optional if standby is 10 minutes or less, Josie is comfortable with darkness, loud effects and a small drop, and you can reach Pecos Bill by 4:30 PM. Otherwise skip and head directly to dinner.","optional","Pirates of the Caribbean"],
+["4:30–5:00 PM","Pecos Bill Tall Tale Inn and Cafe — quick-service dinner","Planned mobile-order dinner (not a reservation), next to Adventureland in Frontierland. Tap ‘I’m Here, Prepare My Order’ when nearby. Allow time for pickup and seating; share meals if not very hungry after lunch. Aim to finish by 5:00 PM.","plan","Pecos Bill Tall Tale Inn and Cafe"],
+["5:00 PM","Restrooms & walk toward castle hub","Leave Pecos Bill by 5:00 PM, walk through Frontierland/Liberty Square toward the castle hub. Keep the group together; select a fireworks spot with a convenient route toward Tomorrowland afterward.","plan"],
 ["5:15–5:30 PM","Secure castle/Main Street fireworks spot","Allow 60+ minutes for holiday crowds and group of seven.","important"],
 ["6:15 PM","Frozen Holiday Surprise","Watch from your castle viewing spot if visible. Reconfirm showtime in the Disney app.","important"],
 ["6:30 PM","Fantasy in the Sky New Year's fireworks","Main highlight! Early New Year's fireworks on December 30; reconfirm showtime in Disney app.","important"],
@@ -203,7 +206,7 @@ const DAYS=[
 {date:"Fri Jan 1",short:"Fri",num:"01",name:"New Year’s Day",sub:"Checkout",items:[
 ["10:00 AM","Checkout","","plan"]]}
 ];
-const ORIGINAL_ITEM_KEYS={0:[0,1,2,3,4,5,10,6,7,8,9],1:[106,0,107,1,108,2,109,110,100,111,105,102,101,114,112,113,119,5,6,7,116,104,8,9,10,19,20,21,12,117,103,13,16,17,18],2:[0,1,2,3,103,104,105,109,106,107,108,100,110,7,8,6,16,17,101,9,111,10,112,11,12,13,102,113,114,115,14,15],3:[0,1,2,3,4,100,5,101,102,103,8,9,10,11,12,13,14,15,16,104,105],4:[2]};
+const ORIGINAL_ITEM_KEYS={0:[0,1,2,3,4,5,10,6,7,8,9],1:[106,0,107,1,108,2,109,110,100,111,105,102,101,114,112,113,119,5,6,7,116,104,8,9,10,19,20,21,12,117,103,13,16,17,18],2:[0,1,2,3,103,104,105,109,106,107,108,100,110,7,8,6,16,17,116,101,117,118,9,111,10,112,11,12,13,102,113,114,115,14,15],3:[0,1,2,3,4,100,5,101,102,103,8,9,10,11,12,13,14,15,16,104,105],4:[2]};
 function itemKey(d,i){return d+"-"+(ORIGINAL_ITEM_KEYS[d]?.[i]??i)}
 const EXPLORE=[
 {group:"festival",title:"Festival food • December 29",intro:"Sample and share festival foods after Candlelight or during flexible touring; save room for the confirmed Shiki-Sai dinner at 7:20 PM. From your uploaded 2026 festival menu/map; booth times and dishes may change. Apple Maps links point to nearby permanent pavilion landmarks; use the festival map for exact seasonal booths.",cards:[
