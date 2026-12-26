@@ -49,6 +49,43 @@ html,body{height:100%;overflow:hidden;scroll-behavior:auto}.app{position:fixed;i
 .entry.done .tag,.entry.skip .tag{opacity:.78}
 @media(max-width:370px){.entry .tag{font-size:9px}.entry-top{gap:5px}.entry{padding:12px 10px}}
 
+/* Strong, full-card colors for glanceable itinerary scanning. */
+.entry{border-left-width:6px;border-color:var(--event-border);border-left-color:var(--event-accent);padding:15px 14px 14px 13px}
+.entry.kind-lightning{--event-tint:#24577f;--event-accent:#184568;--event-border:#184568}
+.entry.kind-dining{--event-tint:#853e50;--event-accent:#6e293d;--event-border:#6e293d}
+.entry.kind-booked{--event-tint:#2e6655;--event-accent:#214d40;--event-border:#214d40}
+.entry.kind-highlight{--event-tint:#66557c;--event-accent:#514265;--event-border:#514265}
+.entry.kind-optional{--event-tint:#f5dfb5;--event-accent:#a8752c;--event-border:#c89c50;border-width:1px 1px 1px 6px}
+.entry.kind-dining-checkin{--event-tint:#f4dfe4;--event-accent:#a55b6b;--event-border:#e0b8c2}
+.entry.kind-todo{--event-tint:#d8ebed;--event-accent:#49808a;--event-border:#bfdadd}
+.entry.kind-plan{--event-tint:#fff;--event-accent:#acbbc3;--event-border:#e1e8e9}
+.entry:is(.kind-lightning,.kind-dining,.kind-booked,.kind-highlight):not(.done):not(.skip){color:#fff;box-shadow:0 5px 15px #112f4820}
+.entry:is(.kind-lightning,.kind-dining,.kind-booked,.kind-highlight):not(.done):not(.skip) :is(h4,.time){color:#fff}
+.entry:is(.kind-lightning,.kind-dining,.kind-booked,.kind-highlight):not(.done):not(.skip) p{color:#f4f5f7}
+.entry:is(.kind-lightning,.kind-dining,.kind-booked,.kind-highlight):not(.done):not(.skip) .tag{background:#fff;color:var(--event-accent);border:1px solid #ffffffb3;font-weight:850}
+.entry:is(.kind-lightning,.kind-dining,.kind-booked,.kind-highlight):not(.done):not(.skip) .markrow{border-color:#ffffff35}
+.entry:is(.kind-lightning,.kind-dining,.kind-booked,.kind-highlight):not(.done):not(.skip) :is(.mark,.link,.note){background:#ffffff16;border-color:#ffffff55;color:#fff}
+.entry:is(.kind-lightning,.kind-dining,.kind-booked,.kind-highlight):not(.done):not(.skip) .note::placeholder{color:#eef2f6;opacity:1}
+.entry:is(.kind-lightning,.kind-dining,.kind-booked,.kind-highlight):not(.done):not(.skip) :is(.mark,.link):hover{background:#ffffff26}
+.entry:is(.kind-lightning,.kind-dining,.kind-booked,.kind-highlight):not(.done):not(.skip) .note:focus{outline:2px solid #e8bd75;outline-offset:1px}
+.entry.kind-optional:not(.done):not(.skip) :is(.time,h4){color:#60400e}
+.entry.kind-optional:not(.done):not(.skip) p{color:#624d2e}
+.entry.kind-optional:not(.done):not(.skip) .markrow{border-color:#c89c5066}
+.entry.kind-optional:not(.done):not(.skip) :is(.mark,.link,.note){background:#fff9ee;border-color:#d5b77d;color:#604719}
+.entry.kind-dining-checkin:not(.done):not(.skip) :is(.time,h4){color:#733441}
+.entry.kind-dining-checkin:not(.done):not(.skip) p{color:#664b53}
+.tag.kind-optional{background:#f5dfb5;color:#60400e;border:1px dashed #a8752c}
+.tag.kind-lightning{background:#24577f;color:white}
+.tag.kind-dining{background:#853e50;color:white}
+.tag.kind-booked{background:#2e6655;color:white}
+.tag.kind-highlight{background:#66557c;color:white}
+.entry .tag{font-size:11px;padding:5px 9px}
+.entry h4{font-size:17px}
+.entry p{font-size:13px;line-height:1.48}
+.entry.done,.entry.skip{background:#f1f3f2;box-shadow:none;border-color:#dce4e1;border-left-color:var(--event-accent)}
+.entry.done h4,.entry.skip h4{color:#67777e}
+@media(max-width:370px){.entry .tag{font-size:10px}.entry{padding:13px 11px}.entry h4{font-size:16px}}
+
 </style></head><body><div id="tripIntro" class="trip-intro" aria-label="Welcome to Once Upon a New Year" role="dialog" aria-modal="true"><div class="intro-scene" aria-hidden="true"></div><canvas id="introSky" aria-hidden="true"></canvas><button class="intro-skip" id="introSkip" type="button">Skip intro ›</button><div class="intro-center"><h1 class="intro-title">Once Upon<em>a New Year</em></h1><div class="intro-date">December 28 – January 1</div></div></div><div class="app"><main class="app-scroll" id="appScroll">
 <header class="hero"><div class="hero-inner"><div class="eyebrow">A family holiday adventure · 2026</div><h1>Once Upon<br>a New Year<span style="color:#e5bd7d">.</span></h1><p>Three parks. Three unforgettable nights. One cozy New Year's celebration together.</p><div class="pills"><span class="pill">Dec 28 – Jan 1</span><span class="pill">Holiday Adventure</span><span class="pill">Lake Buena Vista, FL</span></div></div></header>
 <div class="stay"><h2>🏨 Lake Buena Vista Resort Village & Spa</h2><div class="muted small">3-bedroom, 3-bath suite · Four nights · Confirmed</div><div class="small" style="color:#92703d;margin-top:5px">Confirmation: ••••••3606</div><div class="staygrid"><div><strong>Dec 28</strong><small>Check-in</small></div><div><strong>Jan 1</strong><small>Check-out</small></div><div><strong>Family</strong><small>Our group</small></div></div><div class="local-field"><label for="roomNumber">🔑 Room / suite number</label><input id="roomNumber" type="text" placeholder="Enter room number" autocomplete="off"><span class="small muted">Information is saved locally.</span></div><div class="buttons"><a class="btn secondary" href="https://maps.apple.com/?q=Lake+Buena+Vista+Resort+Village+Spa+Orlando" target="_blank" rel="noopener">↗ Directions</a><a class="btn secondary" href="https://www.lbvorlandoresort.com/" target="_blank" rel="noopener">Resort site</a><button class="btn outline" id="install">＋ Save to Home Screen</button></div></div>
