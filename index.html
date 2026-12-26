@@ -213,13 +213,10 @@ const DAYS=[
 ["8:30 PM","Cozy New Year's celebration","Pajamas, treats and quiet family games if returning early; midnight optional.","important"],
 ["9:05–10:05 PM","⚡ Toy Story Mania! — late option","BOOKED Lightning Lane Multi Pass; conflicts with early resort return. If keeping this slot, stay in the park after Fantasmic! and target 9:05 PM. Try modifying earlier first.","confirmed","Toy Story Mania!"],
 ["9:40–11:15 PM","Late return to resort — alternative","Only if staying for Toy Story Mania. Allow holiday parking and driving delays; celebrate at the resort afterward if energy allows.","plan"]]},
-{date:"Fri Jan 1",short:"Fri",num:"01",name:"New Year’s Day",sub:"Breakfast • Checkout • Separate departures",items:[
-["8:00 AM","Breakfast at the suite","Use remaining breakfast food and groceries; no restaurant reservation.","plan"],
-["8:45–10:00 AM","Pack and prepare for checkout","Allow time for luggage, loading vehicles, getting ready and a final room check.","plan"],
-["10:00 AM","Checkout","Check out of the resort by 10:00 AM.","plan"],
-["10:00 AM onward","Separate departures","One family heads to the airport after checkout for their flights; the other family continues independently. No group lunch reservation.","plan"]]}
+{date:"Fri Jan 1",short:"Fri",num:"01",name:"New Year’s Day",sub:"Checkout",items:[
+["10:00 AM","Checkout","Check out of the resort by 10:00 AM.","plan"]]}
 ];
-const ORIGINAL_ITEM_KEYS={0:[0,1,2,3,4,5,10,6,7,8,9],1:[106,0,107,1,108,2,109,110,100,111,105,102,101,114,112,113,119,5,6,7,116,104,8,9,10,19,20,21,12,117,103,13,16,17,18],2:[0,1,2,3,103,104,105,109,106,107,108,100,110,7,8,6,16,17,116,101,117,118,9,111,10,112,11,12,13,102,113,114,115,14,15],3:[0,1,2,3,4,100,108,101,102,109,5,106,112,103,8,9,10,110,111,114,115,113,11,107,12,13,14,15,16,104,105],4:[3,4,2,5]};
+const ORIGINAL_ITEM_KEYS={0:[0,1,2,3,4,5,10,6,7,8,9],1:[106,0,107,1,108,2,109,110,100,111,105,102,101,114,112,113,119,5,6,7,116,104,8,9,10,19,20,21,12,117,103,13,16,17,18],2:[0,1,2,3,103,104,105,109,106,107,108,100,110,7,8,6,16,17,116,101,117,118,9,111,10,112,11,12,13,102,113,114,115,14,15],3:[0,1,2,3,4,100,108,101,102,109,5,106,112,103,8,9,10,110,111,114,115,113,11,107,12,13,14,15,16,104,105],4:[2]};
 function itemKey(d,i){return d+"-"+(ORIGINAL_ITEM_KEYS[d]?.[i]??i)}
 const EXPLORE=[
 {group:"festival",title:"Festival food • December 29",intro:"Sample and share festival foods after Candlelight or during flexible touring; save room for the confirmed Shiki-Sai dinner at 7:20 PM. From your uploaded 2026 festival menu/map; booth times and dishes may change. Apple Maps links point to nearby permanent pavilion landmarks; use the festival map for exact seasonal booths.",cards:[
@@ -247,7 +244,7 @@ const EXPLORE=[
 ["Holiday fireworks","EPCOT hours Dec 29: 9 AM–9 PM; Luminous currently listed at 9:15 PM. Magic Kingdom Dec 30: 6:30 PM fireworks planned; Hollywood Studios Dec 31: 9 AM–midnight, 6:30 PM Fantasmic! planned. Recheck entertainment times."]]},
 {group:"checklist",title:"Before the trip",intro:"Tap to save items locally.",cards:[
 ["Schedule groceries","Instacart / Publix delivery AFTER December 28 check-in.","Lake Buena Vista Resort Village & Spa"],
-["Cancel former dinner reservation if still booked","Shiki-Sai is confirmed and replaces Coral Reef; verify cancellation in My Disney Experience to avoid a no-show fee.","My Disney Experience"],
+["Coral Reef canceled","Shiki-Sai is confirmed and replaces Coral Reef. No additional cancellation needed.","My Disney Experience"],
 
 ["Review booked Lightning Lanes","Nine selections booked. Living with the Land is now before lunch, with a tight walking buffer. For EPCOT, use the existing times; protect Biergarten, Shiki-Sai and Luminous, and only ride Remy if dinner finishes with enough time. For other park days, check Toy Story Mania and optionally Buzz; protect dining reservations and nighttime shows.","My Disney Experience"],
 ["Confirm nighttime showtimes","Check official Disney app shortly before travel.","Walt Disney World"]]}
