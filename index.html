@@ -86,10 +86,17 @@ html,body{height:100%;overflow:hidden;scroll-behavior:auto}.app{position:fixed;i
 .entry.done h4,.entry.skip h4{color:#67777e}
 @media(max-width:370px){.entry .tag{font-size:10px}.entry{padding:13px 11px}.entry h4{font-size:16px}}
 
+
+/* Departure badges are independent of booking/optional category colors. */
+.departure-badge{display:inline-flex;align-items:center;flex-wrap:wrap;gap:4px 7px;max-width:100%;padding:7px 10px;margin:9px 0 2px;border:1px solid #a31e2d;border-radius:8px;background:#a31e2d;color:#fff;font-size:13px;font-weight:800;line-height:1.3;letter-spacing:.025em}
+.departure-badge strong{font-size:15px;font-weight:900;white-space:nowrap;color:inherit}
+.departure-badge.target,.departure-badge.optional,.departure-badge.conditional{background:#fff4da;border-color:#94621c;color:#68410a}
+.entry.done .departure-badge,.entry.skip .departure-badge{opacity:.72}
+.itinerary-legend .departure-badge{font-size:11px;padding:5px 8px;margin:0;letter-spacing:0}
 </style></head><body><div id="tripIntro" class="trip-intro" aria-label="Welcome to Once Upon a New Year" role="dialog" aria-modal="true"><div class="intro-scene" aria-hidden="true"></div><canvas id="introSky" aria-hidden="true"></canvas><button class="intro-skip" id="introSkip" type="button">Skip intro ›</button><div class="intro-center"><h1 class="intro-title">Once Upon<em>a New Year</em></h1><div class="intro-date">December 28 – January 1</div></div></div><div class="app"><main class="app-scroll" id="appScroll">
 <header class="hero"><div class="hero-inner"><div class="eyebrow">A family holiday adventure · 2026</div><h1>Once Upon<br>a New Year<span style="color:#e5bd7d">.</span></h1><p>Three parks. Three unforgettable nights. One cozy New Year's celebration together.</p><div class="pills"><span class="pill">Dec 28 – Jan 1</span><span class="pill">Holiday Adventure</span><span class="pill">Lake Buena Vista, FL</span></div></div></header>
 <div class="stay"><h2>🏨 Lake Buena Vista Resort Village & Spa</h2><div class="muted small">3-bedroom, 3-bath suite · Four nights · Confirmed</div><div class="small" style="color:#92703d;margin-top:5px">Confirmation: ••••••3606</div><div class="staygrid"><div><strong>Dec 28</strong><small>Check-in</small></div><div><strong>Jan 1</strong><small>Check-out</small></div><div><strong>Family</strong><small>Our group</small></div></div><div class="local-field"><label for="roomNumber">🔑 Room / suite number</label><input id="roomNumber" type="text" placeholder="Enter room number" autocomplete="off"><span class="small muted">Information is saved locally.</span></div><div class="buttons"><a class="btn secondary" href="https://maps.apple.com/?q=Lake+Buena+Vista+Resort+Village+Spa+Orlando" target="_blank" rel="noopener">↗ Directions</a><a class="btn secondary" href="https://www.lbvorlandoresort.com/" target="_blank" rel="noopener">Resort site</a><button class="btn outline" id="install">＋ Save to Home Screen</button></div></div>
-<section id="itinerary" class="panel on"><div class="section"><div class="sectionhead"><div><h2>Our itinerary</h2><p>Jump to any day, or scroll through the entire trip.</p></div><button class="btn secondary" id="next">Next stop ↓</button></div><div class="tile" style="margin:0 0 14px"><h4>🔖 My quick reference</h4><p>Keep important reminders and details handy.</p><textarea class="note" id="quickReference" aria-label="My private quick reference" placeholder="Add important information here…" rows="4"></textarea><p class="small muted" style="margin-top:8px">Information is saved locally.</p></div><div class="tile" style="margin:0 0 14px"><h4>💳 Shared trip expenses</h4><p>Use Splitwise to track shared costs throughout the trip and settle up afterward.</p><div class="buttons" style="margin-top:10px"><a class="btn" id="splitwiseOpen" hidden style="display:none" rel="noopener noreferrer">Open Splitwise group ↗</a></div><p class="small muted" id="splitwiseStatus" aria-live="polite" style="margin-top:8px"></p></div><div class="itinerary-legend" aria-label="Itinerary color key"><span class="tag kind-lightning">⚡ Booked · Lightning Lane</span><span class="tag kind-dining">🍴 Booked · Dining</span><span class="tag kind-booked">✓ Other booking</span><span class="tag kind-optional">◇ Optional · if time permits</span><span class="tag kind-highlight">✦ Show / highlight</span><span class="tag kind-plan">Planned / travel</span></div><div class="day-tabs" id="dayTabs"></div><div id="dayContent"></div></div></section>
+<section id="itinerary" class="panel on"><div class="section"><div class="sectionhead"><div><h2>Our itinerary</h2><p>Jump to any day, or scroll through the entire trip.</p></div><button class="btn secondary" id="next">Next stop ↓</button></div><div class="tile" style="margin:0 0 14px"><h4>🔖 My quick reference</h4><p>Keep important reminders and details handy.</p><textarea class="note" id="quickReference" aria-label="My private quick reference" placeholder="Add important information here…" rows="4"></textarea><p class="small muted" style="margin-top:8px">Information is saved locally.</p></div><div class="tile" style="margin:0 0 14px"><h4>💳 Shared trip expenses</h4><p>Use Splitwise to track shared costs throughout the trip and settle up afterward.</p><div class="buttons" style="margin-top:10px"><a class="btn" id="splitwiseOpen" hidden style="display:none" rel="noopener noreferrer">Open Splitwise group ↗</a></div><p class="small muted" id="splitwiseStatus" aria-live="polite" style="margin-top:8px"></p></div><div class="itinerary-legend" aria-label="Itinerary color key"><span class="tag kind-lightning">⚡ Booked · Lightning Lane</span><span class="tag kind-dining">🍴 Booked · Dining</span><span class="tag kind-booked">✓ Other booking</span><span class="tag kind-optional">◇ Optional · if time permits</span><span class="tag kind-highlight">✦ Show / highlight</span><span class="tag kind-plan">Planned / travel</span><span class="departure-badge hard">LEAVE BY · departure deadline</span><span class="departure-badge optional">TARGET / IF STOPPING · leave-by guide</span></div><div class="day-tabs" id="dayTabs"></div><div id="dayContent"></div></div></section>
 <section id="explore" class="panel"><div class="section"><div class="sectionhead"><div><h2>Explore & plan</h2><p>Dining, festival foods, helpful links and backup ideas.</p></div></div><div class="explore-nav"><a href="#festival">Festival food</a><a href="#dining">Dining</a><a href="#parks">Park tips</a><a href="#checklist">To do</a></div><div id="exploreContent"></div></div></section>
 <div class="footer">Disney New Year's Family Guide · December 2026<br>Personal notes, saved items and activity progress are saved locally. Times and entertainment may change.</div>
 </main><nav class="bottom"><button class="nav on" data-panel="itinerary"><span>🗓️</span>Itinerary</button><button class="nav" data-panel="explore"><span>✨</span>Explore</button></nav>
@@ -278,6 +285,129 @@ const quickReference=document.getElementById("quickReference");quickReference.va
 function escapeHtml(s){return String(s||"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
 function maps(place){return "https://maps.apple.com/?q="+encodeURIComponent(place)}
 function renderDays(){document.getElementById("dayTabs").innerHTML=DAYS.map((d,i)=>'<button class="day-tab '+(activeDay===i?'active':'')+'" data-day="'+i+'"><small>'+d.short+'</small><b>'+d.num+'</b><em>'+escapeHtml(i===0?'Arrival':i===4?'Checkout':i===1?'EPCOT':i===2?'Magic Kingdom':'Hollywood')+'</em></button>').join("");document.querySelectorAll('[data-day]').forEach(b=>b.onclick=()=>{activeDay=+b.dataset.day;state.day=activeDay;save();document.querySelectorAll('[data-day]').forEach(x=>x.classList.toggle('active',x===b));document.getElementById('day-'+activeDay).scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'})})}
+const DEPARTURE_DEADLINES=Object.freeze({
+ "Leave Tallahassee": {
+  "time": "9:00 AM",
+  "kind": "hard"
+ },
+ "Optional outlet shopping — Lake Buena Vista Factory Stores": {
+  "time": "4:45 PM",
+  "kind": "optional"
+ },
+ "HARD DEPARTURE — Grand Floridian": {
+  "time": "5:30 PM",
+  "kind": "hard"
+ },
+ "Depart for EPCOT": {
+  "time": "9:00 AM",
+  "kind": "hard"
+ },
+ "Meet Mickey & Minnie — CommuniCore Hall / Daisy near entrance": {
+  "time": "10:30 AM",
+  "kind": "optional"
+ },
+ "Meet Moana — Journey of Water": {
+  "time": "10:55 AM",
+  "kind": "optional"
+ },
+ "SeaBase Aquarium": {
+  "time": "11:25 AM",
+  "kind": "optional"
+ },
+ "⚡ Living with the Land – Glimmering Greenhouses": {
+  "time": "12:05 PM",
+  "kind": "target"
+ },
+ "Gran Fiesta Tour Starring The Three Caballeros": {
+  "time": "12:20 PM",
+  "kind": "optional"
+ },
+ "Meet Donald Duck — Mexico Pavilion": {
+  "time": "12:10 PM",
+  "kind": "optional"
+ },
+ "Anna & Elsa — Royal Sommerhus": {
+  "time": "12:15 PM",
+  "kind": "optional"
+ },
+ "Leave for Magic Kingdom": {
+  "time": "7:45 AM",
+  "kind": "hard"
+ },
+ "Meet Winnie the Pooh & Tigger — The Thotful Spot": {
+  "time": "10:40 AM",
+  "kind": "conditional"
+ },
+ "The Many Adventures of Winnie the Pooh": {
+  "time": "10:55 AM",
+  "kind": "optional"
+ },
+ "Meet Stitch — Storybook Circus (if scheduled here)": {
+  "time": "11:05 AM",
+  "kind": "optional"
+ },
+ "Dumbo the Flying Elephant": {
+  "time": "11:05 AM",
+  "kind": "optional"
+ },
+ "Head to Little Mermaid": {
+  "time": "11:05 AM",
+  "kind": "hard"
+ },
+ "Restrooms & walk toward castle hub": {
+  "time": "5:00 PM",
+  "kind": "hard"
+ },
+ "Depart for Hollywood Studios": {
+  "time": "8:30 AM",
+  "kind": "hard"
+ },
+ "Minnie’s Seasonal Dine at Hollywood & Vine": {
+  "time": "11:35 AM",
+  "kind": "target"
+ },
+ "The Magic of Disney Animation — Off the Page!": {
+  "time": "12:55 PM",
+  "kind": "optional"
+ },
+ "Walk to Frozen theater": {
+  "time": "12:55 PM",
+  "kind": "hard"
+ },
+ "Meet Olaf — Celebrity Spotlight": {
+  "time": "2:05 PM",
+  "kind": "optional"
+ },
+ "Toy Story Land — dedicated family time": {
+  "time": "4:20 PM",
+  "kind": "hard"
+ },
+ "Meet Jessie (plus Woody/Buzz if time allows)": {
+  "time": "4:20 PM",
+  "kind": "optional"
+ },
+ "Alien Swirling Saucers": {
+  "time": "4:20 PM",
+  "kind": "optional"
+ },
+ "Toy Story Mania! — earlier Lightning Lane target": {
+  "time": "4:20 PM",
+  "kind": "optional"
+ },
+ "Restrooms and walk to Sunset Boulevard": {
+  "time": "5:00 PM",
+  "kind": "target"
+ },
+ "Checkout": {
+  "time": "10:00 AM",
+  "kind": "checkout"
+ }
+});
+function departureBadge(title){
+ const deadline=DEPARTURE_DEADLINES[title];if(!deadline)return '';
+ const labels={hard:'LEAVE BY',checkout:'CHECK OUT BY',target:'TARGET LEAVE BY',optional:'IF STOPPING · LEAVE BY',conditional:'IF MEETING STITCH · LEAVE BY'};
+ return '<div class="departure-badge '+deadline.kind+'"><span>'+labels[deadline.kind]+'</span><strong>'+escapeHtml(deadline.time)+'</strong></div>';
+}
 function itineraryCategory(x){
  const title=x[1],status=x[3];
  if(title.startsWith('HARD DEPARTURE'))return {kind:'highlight',label:'⏱ Hard departure deadline'};
@@ -295,7 +425,7 @@ function itineraryCategory(x){
  return {kind:'plan',label:'Planned'};
 }
 function dayMarkup(d,dayIndex){const  statuses=state.status||{}, total=d.items.length, done=d.items.filter((x,i)=>statuses[itemKey(dayIndex,i)]==='done').length;let out='<div class="day-heading"><div><p class="day-date">'+escapeHtml(d.date)+'</p><h3>'+escapeHtml(d.name)+'</h3><p>'+escapeHtml(d.sub)+'</p></div><button class="btn outline" data-reset="'+dayIndex+'">Reset day</button></div>';if(dayIndex>=1&&dayIndex<=3){const parkingId='parking-'+dayIndex;out+='<div class="local-field"><label for="'+parkingId+'">🚗 Parking lot / section / row</label><input id="'+parkingId+'" type="text" data-parking="'+dayIndex+'" value="'+escapeHtml((state.parking||{})[dayIndex]||'')+'" placeholder="e.g. Section, lot or row number" autocomplete="off"><span class="small muted">Information is saved locally.</span></div>'}out+='<div class="progress"><strong>'+done+' of '+total+' completed</strong><div class="bar"><div style="width:'+(100*done/total)+'%"></div></div></div><div class="timeline">';
-d.items.forEach((x,i)=>{const id=itemKey(dayIndex,i),st=statuses[id],note=(state.notes||{})[id]||'',category=itineraryCategory(x);out+='<article class="entry kind-'+category.kind+' '+(st==='done'?'done':st==='skip'?'skip':'')+'" id="entry-'+id+'"><div class="entry-top"><span class="time">'+escapeHtml(x[0])+'</span><span class="tag kind-'+category.kind+'">'+escapeHtml(category.label)+'</span></div><h4>'+escapeHtml(x[1])+'</h4><p>'+escapeHtml(x[2])+'</p>';if(x[4])out+='<div class="entry-actions"><a class="link" href="'+maps(x[4])+'" target="_blank" rel="noopener">↗ Apple Maps</a></div>';if(x[5])out+='<div class="entry-actions"><a class="link" href="'+escapeHtml(x[5])+'" target="_blank" rel="noopener">↗ View official menu</a></div>';out+='<div class="markrow"><button class="mark '+(st==='done'?'on':'')+'" data-mark="'+id+'" data-val="done">✓ Completed</button><button class="mark skip '+(st==='skip'?'on':'')+'" data-mark="'+id+'" data-val="skip">↷ Skipped</button></div><textarea class="note" data-note="'+id+'" placeholder="My notes (saved locally)">'+escapeHtml(note)+'</textarea></article>'});out+='</div><div class="hint">✓ Your checkmarks, skipped items and notes are saved locally.</div>';return '<section class="trip-day" id="day-'+dayIndex+'" aria-label="'+escapeHtml(d.date)+'">'+out+'</section>';}
+d.items.forEach((x,i)=>{const id=itemKey(dayIndex,i),st=statuses[id],note=(state.notes||{})[id]||'',category=itineraryCategory(x);out+='<article class="entry kind-'+category.kind+' '+(st==='done'?'done':st==='skip'?'skip':'')+'" id="entry-'+id+'"><div class="entry-top"><span class="time">'+escapeHtml(x[0])+'</span><span class="tag kind-'+category.kind+'">'+escapeHtml(category.label)+'</span></div>'+departureBadge(x[1])+'<h4>'+escapeHtml(x[1])+'</h4><p>'+escapeHtml(x[2])+'</p>';if(x[4])out+='<div class="entry-actions"><a class="link" href="'+maps(x[4])+'" target="_blank" rel="noopener">↗ Apple Maps</a></div>';if(x[5])out+='<div class="entry-actions"><a class="link" href="'+escapeHtml(x[5])+'" target="_blank" rel="noopener">↗ View official menu</a></div>';out+='<div class="markrow"><button class="mark '+(st==='done'?'on':'')+'" data-mark="'+id+'" data-val="done">✓ Completed</button><button class="mark skip '+(st==='skip'?'on':'')+'" data-mark="'+id+'" data-val="skip">↷ Skipped</button></div><textarea class="note" data-note="'+id+'" placeholder="My notes (saved locally)">'+escapeHtml(note)+'</textarea></article>'});out+='</div><div class="hint">✓ Your checkmarks, skipped items and notes are saved locally.</div>';return '<section class="trip-day" id="day-'+dayIndex+'" aria-label="'+escapeHtml(d.date)+'">'+out+'</section>';}
 function renderSchedule(){document.getElementById('dayContent').innerHTML=DAYS.map(dayMarkup).join('');
 document.querySelectorAll('[data-mark]').forEach(b=>b.onclick=()=>{state.status=state.status||{};state.status[b.dataset.mark]=state.status[b.dataset.mark]===b.dataset.val?'':b.dataset.val;save();let scroller=document.getElementById("appScroll"),y=scroller.scrollTop;renderSchedule();scroller.scrollTop=y});
 document.querySelectorAll('[data-parking]').forEach(t=>t.oninput=()=>{state.parking=state.parking||{};state.parking[t.dataset.parking]=t.value;save()});
