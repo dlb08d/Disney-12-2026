@@ -436,12 +436,44 @@ function itineraryCategory(x){
 function dayMarkup(d,dayIndex){const  statuses=state.status||{}, total=d.items.length, done=d.items.filter((x,i)=>statuses[itemKey(dayIndex,i)]==='done').length;let out='<div class="day-heading"><div><p class="day-date">'+escapeHtml(d.date)+'</p><h3>'+escapeHtml(d.name)+'</h3><p>'+escapeHtml(d.sub)+'</p></div><button class="btn outline" data-reset="'+dayIndex+'">Reset day</button></div>';if(dayIndex>=1&&dayIndex<=3){const parkingId='parking-'+dayIndex;out+='<div class="local-field"><label for="'+parkingId+'">🚗 Parking lot / section / row</label><input id="'+parkingId+'" type="text" data-parking="'+dayIndex+'" value="'+escapeHtml((state.parking||{})[dayIndex]||'')+'" placeholder="e.g. Section, lot or row number" autocomplete="off"><span class="small muted">Information is saved locally.</span></div>'}out+='<div class="progress"><strong>'+done+' of '+total+' completed</strong><div class="bar"><div style="width:'+(100*done/total)+'%"></div></div></div><div class="timeline">';
 d.items.forEach((x,i)=>{const id=itemKey(dayIndex,i),st=statuses[id],note=(state.notes||{})[id]||'',category=itineraryCategory(x);out+='<article class="entry kind-'+category.kind+' '+(st==='done'?'done':st==='skip'?'skip':'')+'" id="entry-'+id+'"><div class="entry-top"><span class="time">'+escapeHtml(x[0])+'</span><span class="tag kind-'+category.kind+'">'+escapeHtml(category.label)+'</span></div>'+departureBadge(x[1])+'<h4>'+escapeHtml(x[1])+'</h4><p>'+escapeHtml(x[2])+'</p>';if(x[4])out+='<div class="entry-actions"><a class="link" href="'+maps(x[4])+'" target="_blank" rel="noopener">↗ Apple Maps</a></div>';if(x[5])out+='<div class="entry-actions"><a class="link" href="'+escapeHtml(x[5])+'" target="_blank" rel="noopener">↗ View official menu</a></div>';out+='<div class="markrow"><button class="mark '+(st==='done'?'on':'')+'" data-mark="'+id+'" data-val="done">✓ Completed</button><button class="mark skip '+(st==='skip'?'on':'')+'" data-mark="'+id+'" data-val="skip">↷ Skipped</button></div><textarea class="note" data-note="'+id+'" placeholder="My notes (saved locally)">'+escapeHtml(note)+'</textarea></article>'});out+='</div><div class="hint">✓ Your checkmarks, skipped items and notes are saved locally.</div>';return '<section class="trip-day" id="day-'+dayIndex+'" aria-label="'+escapeHtml(d.date)+'">'+out+'</section>';}
 function renderSchedule(){document.getElementById('dayContent').innerHTML=DAYS.map(dayMarkup).join('');
-document.querySelectorAll('[data-mark]').forEach(b=>b.onclick=()=>{state.status=state.status||{};state.status[b.dataset.mark]=state.status[b.dataset.mark]===b.dataset.val?'':b.dataset.val;save();let scroller=document.getElementById("appScroll"),y=scroller.scrollTop;renderSchedule();scroller.scrollTop=y});
+document.querySelectorAll('[data-mark]').forEach(b=>b.onclick=()=>{
+  const id=b.dataset.mark,val=b.dataset.val;
+  state.status=state.status||{};
+  const nextStatus=state.status[id]===val?'':val;
+  state.status[id]=nextStatus;save();
+  const scroller=document.getElementById("appScroll"),y=scroller.scrollTop;
+  renderSchedule();scroller.scrollTop=y;
+  if(val==='done'&&nextStatus==='done'){
+   const day=Number(id.split('-')[0]),index=DAYS[day].items.findIndex((_,i)=>itemKey(day,i)===id);
+   if(index>=0)advanceAfter(day,index);
+  }
+ });
 document.querySelectorAll('[data-parking]').forEach(t=>t.oninput=()=>{state.parking=state.parking||{};state.parking[t.dataset.parking]=t.value;save()});
 document.querySelectorAll('[data-note]').forEach(t=>t.oninput=()=>{state.notes=state.notes||{};state.notes[t.dataset.note]=t.value;save()});
 document.querySelectorAll('[data-reset]').forEach(b=>b.onclick=()=>{const dayIndex=+b.dataset.reset;if(!confirm('Reset completed/skipped activity marks for this day? Personal notes will remain.'))return;state.status=state.status||{};Object.keys(state.status).forEach(k=>{if(k.startsWith(dayIndex+'-'))delete state.status[k]});save();let scroller=document.getElementById("appScroll"),y=scroller.scrollTop;renderSchedule();scroller.scrollTop=y})}
 function renderExplore(){let out='';EXPLORE.forEach(g=>{out+='<div class="explore-group" id="'+g.group+'"><h3>'+escapeHtml(g.title)+'</h3><p class="muted small">'+escapeHtml(g.intro)+'</p>';if(g.group==='festival')out+='<div class="festival-map-card"><button class="festival-map-thumb" type="button" data-festival-map aria-label="Expand 2026 festival map"><img loading="lazy" src="https://static.wixstatic.com/media/9b023e_bf9b33ed7fb94587bc418bef302d40b9~mv2.jpg/v1/fill/w_980%2Ch_1268%2Cal_c%2Cq_85%2Cusm_0.66_1.00_0.01%2Cenc_avif%2Cquality_auto/9b023e_bf9b33ed7fb94587bc418bef302d40b9~mv2.jpg" alt="2026 EPCOT Festival of the Holidays map showing food, entertainment and seating"><span>⌕ Tap to enlarge map</span></button><p class="small muted">Map: <a href="https://www.practicallyperfectpixiedust.com/post/epcot-international-festival-maps" target="_blank" rel="noopener">Practically Perfect Pixie Dust</a> · Updated December 2026</p></div>';if(g.group==='festival')out+='<p><a class="link" target="_blank" rel="noopener" href="https://www.disneyfoodblog.com/wp-content/uploads/2026/11/EPCOT-Festival-of-the-Holidays-Menus-Map-v26.0.pdf#page=4">↗ 2026 Festival booth map</a></p>';g.cards.forEach((c,i)=>{const key=g.group+'-'+i,st=(state.votes||{})[key];out+='<div class="tile"><h4>'+escapeHtml(c[0])+'</h4><p>'+escapeHtml(c[1])+'</p><div class="entry-actions">'+(c[2]?'<a class="link" target="_blank" rel="noopener" href="'+maps(c[2])+'">↗ Map</a>':'')+'<button class="mark '+(st==='yes'?'on':'')+'" style="flex:0" data-vote="'+key+'" data-choice="yes">♡ Save</button></div></div>'});out+='</div>'});document.getElementById('exploreContent').innerHTML=out;document.querySelectorAll('[data-vote]').forEach(b=>b.onclick=()=>{state.votes=state.votes||{};state.votes[b.dataset.vote]=state.votes[b.dataset.vote]==='yes'?'':'yes';save();renderExplore()})}
-function goNext(){for(let d=activeDay;d<DAYS.length;d++){const i=DAYS[d].items.findIndex((_,i)=>!['done','skip'].includes((state.status||{})[itemKey(d,i)]));if(i>=0){activeDay=d;state.day=d;save();renderDays();document.getElementById('entry-'+itemKey(d,i)).scrollIntoView({block:'start',behavior:'smooth'});return}}alert('All remaining activities are complete or skipped.');}
+function findNextUnfinished(startDay,startIndex=0){
+ for(let d=startDay;d<DAYS.length;d++){
+  for(let i=d===startDay?startIndex:0;i<DAYS[d].items.length;i++){
+   if(!['done','skip'].includes((state.status||{})[itemKey(d,i)]))return {day:d,index:i};
+  }
+ }
+ return null;
+}
+function jumpToActivity(next){
+ activeDay=next.day;state.day=activeDay;save();renderDays();
+ const entry=document.getElementById('entry-'+itemKey(next.day,next.index));
+ if(entry)entry.scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});
+}
+function advanceAfter(day,index){
+ const next=findNextUnfinished(day,index+1);
+ if(next)jumpToActivity(next);
+}
+function goNext(){
+ const next=findNextUnfinished(activeDay);
+ if(next)jumpToActivity(next);
+ else alert('All remaining activities are complete or skipped.');
+}
 document.getElementById('next').onclick=goNext;
 document.querySelectorAll('.nav').forEach(b=>b.onclick=()=>{document.querySelectorAll('.nav').forEach(x=>x.classList.toggle('on',x===b));document.querySelectorAll('.panel').forEach(p=>p.classList.toggle('on',p.id===b.dataset.panel));document.getElementById('appScroll').scrollTo({top:0,behavior:'smooth'})});
 document.getElementById('install').onclick=()=>alert('On iPhone: open this site in Safari, tap Share, then Add to Home Screen. On Android: open your browser menu and choose Add to Home screen.');
