@@ -460,10 +460,33 @@ function findNextUnfinished(startDay,startIndex=0){
  }
  return null;
 }
-function jumpToActivity(next){
+function jumpToActivity(next,instant=false){
  activeDay=next.day;state.day=activeDay;save();renderDays();
  const entry=document.getElementById('entry-'+itemKey(next.day,next.index));
- if(entry)entry.scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});
+ if(entry)entry.scrollIntoView({block:'start',behavior:instant||matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});
+}
+function findResumeActivity(now=new Date()){
+ // Use Disney World's local date so prior-day unchecked activities do not pull us backward.
+ const parts=new Intl.DateTimeFormat('en-US',{timeZone:'America/New_York',year:'numeric',month:'numeric',day:'numeric'}).formatToParts(now);
+ const datePart=type=>Number(parts.find(p=>p.type===type).value);
+ const date=Date.UTC(datePart('year'),datePart('month')-1,datePart('day'));
+ const today=Math.max(0,Math.min(DAYS.length-1,Math.floor((date-Date.UTC(2026,11,28))/86400000)));
+ const statuses=state.status||{};
+ let after=0;
+ for(let i=0;i<DAYS[today].items.length;i++){
+  if(['done','skip'].includes(statuses[itemKey(today,i)]))after=i+1;
+ }
+ // Prefer the next stop after our last progress; don't jump backward to old optional stops.
+ return findNextUnfinished(today,after);
+}
+function resumeItinerary(){
+ const next=findResumeActivity();
+ if(next)jumpToActivity(next,true);
+}
+function resumeWhenVisible(){
+ if(document.visibilityState==='hidden'||!document.getElementById('itinerary').classList.contains('on'))return;
+ if(document.activeElement?.matches('input,textarea,select,[contenteditable="true"]'))return;
+ requestAnimationFrame(resumeItinerary);
 }
 function advanceAfter(day,index){
  const next=findNextUnfinished(day,index+1);
@@ -478,6 +501,13 @@ document.getElementById('next').onclick=goNext;
 document.querySelectorAll('.nav').forEach(b=>b.onclick=()=>{document.querySelectorAll('.nav').forEach(x=>x.classList.toggle('on',x===b));document.querySelectorAll('.panel').forEach(p=>p.classList.toggle('on',p.id===b.dataset.panel));document.getElementById('appScroll').scrollTo({top:0,behavior:'smooth'})});
 document.getElementById('install').onclick=()=>alert('On iPhone: open this site in Safari, tap Share, then Add to Home Screen. On Android: open your browser menu and choose Add to Home screen.');
 renderDays();renderSchedule();renderExplore();
+if('scrollRestoration' in history)history.scrollRestoration='manual';
+window.addEventListener('pageshow',resumeWhenVisible);
+let wasHidden=false;
+document.addEventListener('visibilitychange',()=>{
+ if(document.visibilityState==='hidden'){wasHidden=true;return;}
+ if(wasHidden){wasHidden=false;resumeWhenVisible();}
+});
 (function(){
  const dialog=document.getElementById('festivalMapDialog'),stage=document.getElementById('mapStage'),img=document.getElementById('mapFull'),reset=document.getElementById('mapReset');
  let zoom=1,base=1,pinch=null; img.onerror=()=>{if(img.src!== 'https://static.wixstatic.com/media/9b023e_bf9b33ed7fb94587bc418bef302d40b9~mv2.jpg/v1/fill/w_980%2Ch_1268%2Cal_c%2Cq_85%2Cusm_0.66_1.00_0.01%2Cenc_avif%2Cquality_auto/9b023e_bf9b33ed7fb94587bc418bef302d40b9~mv2.jpg')img.src='https://static.wixstatic.com/media/9b023e_bf9b33ed7fb94587bc418bef302d40b9~mv2.jpg/v1/fill/w_980%2Ch_1268%2Cal_c%2Cq_85%2Cusm_0.66_1.00_0.01%2Cenc_avif%2Cquality_auto/9b023e_bf9b33ed7fb94587bc418bef302d40b9~mv2.jpg';};
@@ -496,7 +526,10 @@ renderDays();renderSchedule();renderExplore();
 
 (function(){
   const intro=document.getElementById('tripIntro'),canvas=document.getElementById('introSky'),skip=document.getElementById('introSkip'),app=document.querySelector('.app');
-  if(window.matchMedia('(prefers-reduced-motion: reduce)').matches||location.hash) return;
+  const hasProgress=Object.values(state.status||{}).some(status=>status==='done'||status==='skip');
+  // Keep the welcome on a first visit, but don't delay returning guests' next stop.
+  if(hasProgress||state.introSeen||window.matchMedia('(prefers-reduced-motion: reduce)').matches||location.hash){intro.remove();return;}
+  state.introSeen=true;save();
   const ctx=canvas.getContext('2d'); if(!ctx)return;
   let w,h,ratio,frame,start,closed=false,particles=[],rockets=[],next=0;
   const palette=['#dbad67','#ffe4ab','#fff8ec','#7ecbe0','#e9a0ce'];
